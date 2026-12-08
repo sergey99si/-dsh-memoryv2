@@ -68,9 +68,9 @@ Nothing here is an instruction to change a running profile. Every implementation
 | `pendingManifest-Фаза1.diff` | pending-manifest implementation diff (48 KB) |
 | `probe.log`, `.restart-log.txt` | small runtime artifacts |
 
-### Unrelated files
+### Repository scope
 
-Files whose names start with `H-` belong to unrelated library/photo work (they were translated by the same batch job) and are **not** part of the DSH dossier.
+The repository now contains **only DSH-dossier files**. Unrelated library/photo reports (`H-*`) that were translated by the same batch job have been removed (commit `a508329`). The English translations are preserved for the DSH documents only.
 
 ## Core facts (one-screen summary)
 
