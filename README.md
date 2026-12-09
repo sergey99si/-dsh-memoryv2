@@ -81,6 +81,11 @@ Nothing here is an instruction to change a running profile. Every implementation
 | `pendingManifest-Фаза1.diff` | pending-manifest implementation diff (48 KB) |
 | `probe.log`, `.restart-log.txt` | small runtime artifacts |
 
+### Russian originals — `archive/ru/`
+
+The 101 Russian source documents behind the English dossier live in `archive/ru/` **as-is** (no translation): intermediate protocols, design iterations (`D4-*`, `Проект-v2.*`), test plans, audits and summaries. Use them to trace any English statement back to its original protocol and numbers; the English documents in the root remain the checked status.
+
+Seven unrelated documents from the workspace (photo embeddings, SUNO prompts, video-production notes) were deliberately excluded — see `archive/README.md`.
 ### Repository scope
 
 The repository now contains **only DSH-dossier files**. Unrelated library/photo reports (`H-*`) that were translated by the same batch job have been removed (commit `a508329`). The English translations are preserved for the DSH documents only.
