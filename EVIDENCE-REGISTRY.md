@@ -1,6 +1,7 @@
 # Evidence Registry — DeepSeek Harness Context Project
 
 Generated: 2026-12-08 12:20 · translated with local Qwen `qwen3:8b`
+Updated: 2026-12-09 — P1 / B1-delta / C3 / P0-B entries added (see `HARNESS-update-2026-12-09.en.md`)
 
 Environment: DeepSeek Harness `0.2.2-rc.5`, Windows, profile `desktop`.
 
@@ -17,6 +18,16 @@ Environment: DeepSeek Harness `0.2.2-rc.5`, Windows, profile `desktop`.
 | D1-A replacements | 21,970→4,539; 11,929→4,539; 5,543→4,539; 6,178→4,539 cp; charsRemoved 27,464 | CONFIRMED |
 | D2 automatic prune | prune seq 27, replace 23,431→4,539 cp, summary skipped | CONFIRMED |
 | Current live surface (11:56) | 250,873 tokens; messages 247,729 | MEASURED |
+| P1 mask, four modes (first header) | core 55 / 0 MCP / 50,124 chars; video 114 / 59 / 94,504; CapCut 72 / 17 / 58,879; control 131 / 76 / 103,259 | MEASURED |
+| P1 denied tool is uncallable | `tool/call mcp__video-editor__create_video` → `ToolNotFoundError / UNKNOWN_TOOL` | CONFIRMED |
+| P1 late registration probe | `resync-applied hidden=77 leakedBefore=1 stillVisible=0`; header stayed 55; `standard` saw 132 | MEASURED |
+| B1 delta prototype (11 historical transitions) | 11/11 exact reconstructions; 47,927 → 1,705 chars (−96.4 %); 43 assertions, 0 failures | MEASURED |
+| B1 delta live stand | baseline 4,362 → delta **316** chars (7.2 %); restart fallback twice; after `/compact` baseline 4,362 with the same hash, `deltaCount=0` | MEASURED |
+| B1 redundant baselines in one session | 9 of 12 sent while the previous baseline was visible = 39,205 chars ≈ 9,801 tokens; content change 0–171 chars | MEASURED |
+| C3 switch (same provider) | `model/selection` 445 → notice 452 → header 453 `deepseek-v4-pro`, tools=72; first request `in=116,980` | MEASURED |
+| C3 switch (cross-provider) | header 502 `omnirouter/anthropic/claude-haiku-5.5`, tools=72; first attempt HTTP 402, retry `turn/end completed` | MEASURED |
+| C3 switch with P1 mask (copy A) | header 1571 `omnirouter/deepseek/deepseek-v4-flash`, **tools=55**; 15 answers, 0 errors, 0 compactions | MEASURED |
+| P0-B threshold | 0.03 loops (17 start / 14 summary / 494,209 tokens); 0.45 converges in one cycle (2,501,365 → 1,281,813 chars; floor ≈320,453 est. tokens) | MEASURED |
 
 ## Sources
 
@@ -57,9 +68,17 @@ Environment: DeepSeek Harness `0.2.2-rc.5`, Windows, profile `desktop`.
 | Measurements | `~/.dsh/storages/session_projcache/sessions/session-2840daa4….json` | live metric 11:56: surface 250 873, messages 247 729, system 3 144, tools 26 535 | 2026-12-08 | MEASURED |
 | Summary | `Отчёты/HARNESS-FULL-TECHNICAL-REPORT.md` | Full technical dossier of the project in English: history, audits, D1-A, D2, architecture, plan | 2026-12-08 | REPORT |
 | Summary | `Отчёты/ИТОГОВЫЙ_отчёт_сессии.md` | Summary of Work 03.12.2026 (Project Context) | 2026-12-03 | REPORT |
+| P1 | `P1-result-core.en.md` | four-mode matrix, uncallable-tool proof, v1 defect and v2 fix, late-registration probe | 2026-12-08 | MEASURED |
+| P1 | `P1-first-request-lifecycle.en.md` | `tools.resolve` runs before `agent/pre-step` (agent-loop 686 vs 698); verification must use `view(agent)` | 0.2.2-rc.5 | CONFIRMED |
+| P1 | `P1-audit-dsh-lazy-tools.en.md` | reference implementation: global `tools/change`, deny from `restrictableNames`, lift-before-recompute, `syncing` flag | 2026-12-08 | ANALYSIS |
+| B1-delta | `B1-delta-protocol.en.md` | identity hash contents; dead `FORM_DELTA`; exact-text requirement (`baselineTextHash`); prototype and stand numbers | 2026-12-08 | MEASURED |
+| C3 | `C3-switch-audit.en.md` | switch ordering in `compaction-basic`; `MODEL_SWITCH_COMPACTION_FAILED` path; two live switches; 402 handling; GUI profile write-back | 2026-12-08 | MEASURED / CONFIRMED |
+| P0-B | `P0-B-threshold.en.md` | threshold formula; loop vs convergence; floor ≈320k; requirements (floor-based threshold, no-progress guard) | 2026-12-08 | MEASURED |
 
 ## Notes
 
 - All measurements were taken on the local build listed above; version drift is possible.
-- D1-A is completed and rolled back; D2 is passed and its bundle was still installed at report time.
+- D1-A is completed and configuration-rolled-back (verified by inventory on 2026-12-09); D2 is passed and its bundle is still installed.
+- P1 is PROVEN but NOT ENABLED; B1-delta passed as an experiment with production rollout NOT AUTHORIZED; C3 passed except `MODEL_SWITCH_COMPACTION_FAILED` (NOT TESTED); P0-B data is not applied.
+- The working profile remains at `cordis.patch.yml` SHA-256 `93F20A38…DDA36` (`deepseek-account/deepseek-flash`, `reasoningEffort: low`).
 - Translation is machine-assisted (Qwen 3 8B); numbers, paths and identifiers were preserved as-is.

@@ -2,7 +2,7 @@
 
 **Context cost, memory duplication, history growth, compaction, and model routing on DSH `0.2.2-rc.5`**
 
-Prepared: 2026-12-08 · Repository: `sergey99si/-dsh-memoryv2` · Language: English (translations of the Russian originals; two Russian source documents are kept for reference) · Local Qwen `qwen3:8b` used for bulk translation.
+Prepared: 2026-12-08 · Updated: **2026-12-09** (P1, B1-delta, C3, P0-B — see `HARNESS-update-2026-12-09.en.md`) · Repository: `sergey99si/-dsh-memoryv2` · Language: English (translations of the Russian originals; two Russian source documents are kept for reference) · Local Qwen `qwen3:8b` used for bulk translation.
 
 ---
 
@@ -26,6 +26,7 @@ Nothing here is an instruction to change a running profile. Every implementation
 | 3 | `dsh-memory-история-изменений.md` | exact code changes, diffs, SHAs, rollback (Russian) |
 | 4 | `HARNESS-changelog-и-воспроизведение.md` | Harness change log: D1-A, D2, configs, scripts (Russian) |
 | 5 | `EVIDENCE-REGISTRY.md` | consolidated evidence table with sources and confidence |
+| 6 | `HARNESS-update-2026-12-09.en.md` | what changed after the first push: P1 dynamic tool sets, B1 delta, C3 model switching, P0-B threshold |
 
 ## Document map
 
@@ -55,6 +56,18 @@ Nothing here is an instruction to change a running profile. Every implementation
 | `Spill-применение-отчёт.en.md` | spill-policy replacement and recovery |
 | `M1-spill-спецификация.en.md`, `M1-spill-спецификация.md` | proposal: `maxInlineTokens` 12,500 → 2,500 |
 | `Model-Registry.en.md`, `OmniRouter-контекстные-окна.en.md`, `Groq-tools-limit.en.md`, `Groq-почему-не-подключался-06.12.en.md`, `Groq-субагент.en.md` | provider limits, model windows, Groq 128-tool limit |
+
+### 2026-12-09 update
+
+| Document | Content |
+|---|---|
+| `HARNESS-update-2026-12-09.en.md` | summary of the second day: four work areas, numbers, status boundaries |
+| `P1-result-core.en.md` | dynamic tool sets: four modes, uncallable-tool proof, v1 defect and v2 fix, late-registration probe |
+| `P1-first-request-lifecycle.en.md` | why a preset-scoped mask misses the first request (`tools.resolve` before `agent/pre-step`) |
+| `P1-audit-dsh-lazy-tools.en.md` | read-only comparison with an existing on-demand tool loader |
+| `B1-delta-protocol.en.md` | delta instead of a repeated memory baseline: prototype, live stand, compaction recovery |
+| `C3-switch-audit.en.md` | model/route switching: static audit, two live switches, provider 402 handling, `MODEL_SWITCH_COMPACTION_FAILED` not tested |
+| `P0-B-threshold.en.md` | compaction threshold vs the measured floor: loop at 0.03, convergence at 0.45 |
 
 ### Protocols and artifacts
 
@@ -88,7 +101,12 @@ The repository now contains **only DSH-dossier files**. Unrelated library/photo 
 
 ## Status boundaries
 
-- **D1-A** is complete and rolled back; the profile was restored to its backup.
+- **D1-A** is complete and its configuration rollback is verified (bundle not installed, no `d1-base` preset, profile `93F20A38…`); the bundle directory remains on disk as an inert artifact.
+- **P1 (2026-12-09):** dynamic tool-set masks PASS on four isolated sessions, including the first request and late tool registration — **PROVEN, NOT ENABLED**; `standard` sessions keep all 76 MCP tools.
+- **B1-delta (2026-12-09):** prototype and live stand PASS (316 vs 4,362 chars; byte-identical recovery after compaction) — **production rollout NOT AUTHORIZED**.
+- **C3 (2026-12-09):** model/route switching PASS on two routes (same-provider and OmniRouter); a provider HTTP 402 was surfaced explicitly and a retry succeeded; **`MODEL_SWITCH_COMPACTION_FAILED` NOT TESTED**.
+- **P0-B (2026-12-09):** a threshold below the measured floor (≈320k tokens) loops; above it the compaction converges in one cycle — data collected, **not applied**.
+- **Working profile:** `cordis.patch.yml` SHA-256 `93F20A38…DDA36` (`deepseek-account/deepseek-flash`, `reasoningEffort: low`).
 - **D2** passed; its test bundle was installed at the time of writing, and rollback is a separate approval gate.
 - **T14/T15** demonstrated the achievable reduction but are not adopted as the permanent solution (they reduce functionality).
 - **B1 as a standalone patch no longer exists** in the installed `dsh-memory`; the current implementation uses `pendingManifest` with a surface-loss detector. The installed logic was verified by tests A/B/C (PASS).
