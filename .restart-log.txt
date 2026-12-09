@@ -1,2 +1,0 @@
-﻿[2026-12-07 22:57:22] launcher: starting detached script
-[2026-12-07 22:57:36] launcher: starting detached restart script

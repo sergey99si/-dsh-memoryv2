@@ -1,0 +1,72 @@
+{
+  "name": "@dsh-external/dsh-project-memory",
+  "version": "0.2.0",
+  "private": false,
+  "description": "Project memory for DeepSeek Harness. Save task progress and search groups of related notes across sessions.",
+  "author": "iverins",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iv3rins/dsh-memory.git"
+  },
+  "homepage": "https://github.com/iv3rins/dsh-memory#readme",
+  "bugs": {
+    "url": "https://github.com/iv3rins/dsh-memory/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "deepseek-harness",
+    "memory",
+    "context-compaction",
+    "agent-memory"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./core/*": "./core/*",
+    "./package.json": "./package.json",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.0 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.0 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    }
+  },
+  "files": [
+    "lib",
+    "core",
+    "client.js",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LIMITATIONS.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "link:harness": "node scripts/link-harness.mjs",
+    "extract:harness": "node scripts/extract-harness.mjs @deepseek-ai/cordis @deepseek-ai/dsh-tools @deepseek-ai/dsh-llm @deepseek-ai/dsh-system-prompt @deepseek-ai/dsh-app-boot @deepseek-ai/dsh-plugin-manager",
+    "setup": "npm run extract:harness && node scripts/resolve-host-deps.mjs @deepseek-ai/dsh-tools && node scripts/resolve-host-deps.mjs @deepseek-ai/dsh-app-boot && npm run link:harness",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:host": "node tests/smoke.mjs && node tests/tools.mjs && node tests/cordis-semantics.mjs && node tests/inject.mjs && node tests/asar-locate.mjs && node tests/delivery.mjs && node tests/truncation.mjs && node tests/semantic-category.mjs && node tests/safety.mjs && node tests/degrade.mjs && node tests/continuity.mjs && node tests/root.mjs && node tests/compat.mjs && node tests/patch.mjs && node tests/mount.mjs && node tests/loop.mjs && node tests/panel.mjs && node tests/recent.mjs && node tests/projects.mjs && node tests/client.mjs && node tests/handshake.mjs && node tests/semantic.mjs && node tests/semantic-integration.mjs && node tests/color-handshake.mjs && node --test scripts/bench/reproducibility.test.mjs scripts/bench/funnel.test.mjs && node tests/experiment.mjs && node tests/ui.mjs && node tests/panel-bugs.mjs",
+    "test:all": "npm test && npm run test:host"
+  }
+}
