@@ -1,0 +1,8 @@
+{
+  "name": "@local/dsh-d4-dispatcher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "D4 task dispatcher prototype (isolated): queue, next step, delegation, dependencies, idempotency, audit, approval.",
+  "main": "./index.js"
+}

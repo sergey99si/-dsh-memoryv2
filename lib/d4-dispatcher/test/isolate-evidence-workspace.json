@@ -1,0 +1,304 @@
+{
+  "root": "C:\\Users\\Andrey\\dsh-intent-prod-test",
+  "steps": [
+    {
+      "step": "state-before",
+      "rev": 1,
+      "next": []
+    },
+    {
+      "step": "D4-A enqueue A",
+      "rev": 2,
+      "next": [
+        {
+          "taskId": "T1",
+          "title": "accept-A",
+          "priority": 2,
+          "approval": "auto"
+        }
+      ],
+      "taskId": "T1"
+    },
+    {
+      "step": "enqueue B (approval required, depends A)",
+      "rev": 3,
+      "next": [
+        {
+          "taskId": "T1",
+          "title": "accept-A",
+          "priority": 2,
+          "approval": "auto"
+        },
+        {
+          "taskId": "T2",
+          "title": "accept-B",
+          "priority": 1,
+          "approval": "required"
+        }
+      ],
+      "taskId": "T2"
+    },
+    {
+      "step": "D4-B next before A done",
+      "task": "T1",
+      "ready": [
+        "T1"
+      ],
+      "blocked": [
+        {
+          "id": "T2",
+          "title": "accept-B",
+          "waitingFor": [
+            "T1"
+          ]
+        }
+      ],
+      "rationale": "T1 selected: no dependencies, priority 2",
+      "decisionSeq": 3
+    },
+    {
+      "step": "D4-C delegate B before A",
+      "result": {
+        "refused": true,
+        "reason": "dependencies not done: T1"
+      }
+    },
+    {
+      "step": "D4-E4 result A by child",
+      "status": "done",
+      "rev": 4,
+      "next": [
+        {
+          "taskId": "T2",
+          "title": "accept-B",
+          "priority": 1,
+          "approval": "required"
+        }
+      ]
+    },
+    {
+      "step": "D4-B next after A",
+      "task": "T2",
+      "requiresApproval": true,
+      "rationale": "T2 is ready but approval is required; dependencies are done",
+      "decisionSeq": 5
+    },
+    {
+      "step": "D4-E approval delegate refused",
+      "result": {
+        "refused": true,
+        "reason": "task T2 requires explicit approval"
+      }
+    },
+    {
+      "step": "approve B -> next",
+      "approved": true,
+      "task": "T2",
+      "requiresApproval": false
+    },
+    {
+      "step": "D4-E4 delegate+result B",
+      "handoff": {
+        "taskId": "T2",
+        "target": "child-2",
+        "channel": "subagent",
+        "handoff": true,
+        "seq": 8
+      },
+      "status": "done",
+      "rev": 5,
+      "next": []
+    },
+    {
+      "step": "D4-D rerun A refused",
+      "result": {
+        "refused": true,
+        "reason": "task T1 is already done; completed tasks are not re-run"
+      },
+      "stateSha": "A4DED915C9DA8245A64BF2724752FFD6C62E7870C1E0F117F3589A6924D1DD47"
+    }
+  ],
+  "stateShaBefore": "EBB7BBDDF3C88981ACAFC1C393C11EB5A70CC1065A82897D0F91F9E15BDE2E95",
+  "stateShaAfter": "A4DED915C9DA8245A64BF2724752FFD6C62E7870C1E0F117F3589A6924D1DD47",
+  "audit": [
+    {
+      "seq": 1,
+      "at": 1796920076071,
+      "type": "task_created",
+      "taskId": "T1",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "created",
+      "data": {
+        "task": {
+          "id": "T1",
+          "title": "accept-A",
+          "description": "first task",
+          "priority": 2,
+          "dependsOn": [],
+          "expectedResult": "A done",
+          "approval": "auto",
+          "approved": true,
+          "status": "pending",
+          "owner": null,
+          "result": null,
+          "evidence": null,
+          "createdAt": 1796920076071,
+          "updatedAt": 1796920076071
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "at": 1796920076078,
+      "type": "task_created",
+      "taskId": "T2",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "created",
+      "data": {
+        "task": {
+          "id": "T2",
+          "title": "accept-B",
+          "description": "needs A",
+          "priority": 1,
+          "dependsOn": [
+            "T1"
+          ],
+          "expectedResult": "",
+          "approval": "required",
+          "approved": false,
+          "status": "pending",
+          "owner": null,
+          "result": null,
+          "evidence": null,
+          "createdAt": 1796920076078,
+          "updatedAt": 1796920076078
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "at": 1796920076086,
+      "type": "next_selected",
+      "taskId": "T1",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "selected",
+      "data": {
+        "ready": [
+          "T1"
+        ],
+        "blocked": [
+          {
+            "id": "T2",
+            "title": "accept-B",
+            "waitingFor": [
+              "T1"
+            ]
+          }
+        ],
+        "rationale": "T1 selected: no dependencies, priority 2"
+      }
+    },
+    {
+      "seq": 4,
+      "at": 1796920076089,
+      "type": "task_result",
+      "taskId": "T1",
+      "actor": "session-child-1",
+      "result": "done",
+      "data": {
+        "status": "done",
+        "result": "A completed by child",
+        "evidence": null,
+        "owner": "session-child-1"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 1796920076095,
+      "type": "next_selected",
+      "taskId": "T2",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "awaiting_approval",
+      "data": {
+        "ready": [
+          "T2"
+        ],
+        "blocked": [],
+        "rationale": "T2 is ready but approval is required; dependencies are done"
+      }
+    },
+    {
+      "seq": 6,
+      "at": 1796920076099,
+      "type": "task_approved",
+      "taskId": "T2",
+      "actor": "user",
+      "result": "approved",
+      "data": {}
+    },
+    {
+      "seq": 7,
+      "at": 1796920076102,
+      "type": "next_selected",
+      "taskId": "T2",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "selected",
+      "data": {
+        "ready": [
+          "T2"
+        ],
+        "blocked": [],
+        "rationale": "T2 selected: dependencies T1 are done"
+      }
+    },
+    {
+      "seq": 8,
+      "at": 1796920076104,
+      "type": "task_delegated",
+      "taskId": "T2",
+      "actor": "session-5d4cb0e6-c448-4bb4-93a1-103b6b69327b",
+      "result": "delegated",
+      "data": {
+        "target": "child-2",
+        "channel": "subagent",
+        "previousStatus": "pending"
+      }
+    },
+    {
+      "seq": 9,
+      "at": 1796920076107,
+      "type": "task_result",
+      "taskId": "T2",
+      "actor": "session-child-2",
+      "result": "done",
+      "data": {
+        "status": "done",
+        "result": "B completed by child-2",
+        "evidence": null,
+        "owner": "child-2"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "accept-A",
+      "status": "done",
+      "approval": "auto",
+      "approved": true,
+      "dependsOn": [],
+      "owner": "session-child-1"
+    },
+    {
+      "id": "T2",
+      "title": "accept-B",
+      "status": "done",
+      "approval": "required",
+      "approved": true,
+      "dependsOn": [
+        "T1"
+      ],
+      "owner": "child-2"
+    }
+  ]
+}
